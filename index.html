@@ -19,4 +19,60 @@
   <div><button id="next-btn" type="button">別の画像をランダム表示</button></div>
 
   <script>
-    const STORAGE_KEY = "seen_ids_
+    const STORAGE_KEY = "seen_ids_v1";
+    let allItems = [];
+    let currentItem = null;
+
+    function getSeenIds() {
+      try { return new Set(JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+
+    function saveSeenIds(set) {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    }
+
+    function pickNextItem() {
+      let seen = getSeenIds();
+      let pool = allItems.filter(item => !seen.has(item.id));
+      if (pool.length === 0) {
+        seen = new Set();
+        pool = allItems;
+      }
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      seen.add(next.id);
+      saveSeenIds(seen);
+      return next;
+    }
+
+    function renderItem(item) {
+      currentItem = item;
+      const img = document.getElementById("photo");
+      img.loading = "eager";
+      img.decoding = "async";
+      img.src = item.image;
+      img.alt = item.id;
+      document.getElementById("text-display").textContent = "";
+    }
+
+    document.getElementById("image-container").addEventListener("click", (e) => {
+      if (!currentItem) return;
+      document.getElementById("text-display").textContent = currentItem.text;
+      const el = e.currentTarget;
+      el.style.transform = "scale(0.95)";
+      setTimeout(() => { el.style.transform = "scale(1)"; }, 100);
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (allItems.length > 0) renderItem(pickNextItem());
+    });
+
+    fetch("./data.json", { cache: "no-store" })
+      .then(res => res.json())
+      .then(data => {
+        allItems = data;
+        if (allItems.length > 0) renderItem(pickNextItem());
+      });
+  </script>
+</body>
+</html>
