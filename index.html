@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ランダム画像ビューア</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 24px; }
+    #image-container { display: inline-block; cursor: pointer; transition: transform 0.1s; }
+    #image-container img { width: 150px; height: 150px; object-fit: cover; border-radius: 15px; }
+    #text-display { margin-top: 20px; font-size: 20px; font-weight: bold; white-space: pre-wrap; min-height: 54px; }
+    button { margin-top: 20px; padding: 8px 16px; background: #28a745; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <p style="color:#666;">▼ 画像をクリックしてね</p>
+  <div id="image-container"><img id="photo" alt="" /></div>
+  <div id="text-display"></div>
+  <div><button id="next-btn" type="button">別の画像をランダム表示</button></div>
+
+  <script>
+    const STORAGE_KEY = "seen_ids_
