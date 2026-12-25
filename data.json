@@ -1,0 +1,9 @@
+[
+  { "id": "sakuragi", "image": "./images/sakuragi.jpg", "text": "桜木雅也" },
+  { "id": "mokudai", "image": "./images/mokudai.jpg", "text": "杢代和人" },
+  { "id": "nagano", "image": "./images/nagano.jpg", "text": "長野凌大" },
+  { "id": "yoshizawa", "image": "./images/yoshizawa.jpg", "text": "吉澤要人" },
+  { "id": "koizumi", "image": "./images/koizumi.jpg", "text": "小泉光咲" },
+  { "id": "okura", "image": "./images/okura.jpg", "text": "大倉空人" },
+  { "id": "muto", "image": "./images/muto.jpg", "text": "武藤潤" }
+]
